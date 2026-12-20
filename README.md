@@ -7,7 +7,7 @@
 [![License](https://img.shields.io/badge/License-MIT-purple?style=flat)](#license)
 
 > **Talk directly to your business numbers.** FinSight empowers business owners to track revenue and expenses, ingest bank statements, simulate what-if scenarios, and ask questions in plain language (*"Why is my profit lower this month?"*) with zero-hallucination, deterministic financial answers.
-
+## live at: https://finsight-tau-umber.vercel.app/login
 ---
 
 ## 🏛️ Core Architecture Principle
