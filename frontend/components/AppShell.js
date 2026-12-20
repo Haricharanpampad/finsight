@@ -7,10 +7,10 @@ import { clearSession, getToken, getUser } from "@/services/api";
 
 const NAV = [
   { href: "/dashboard", label: "Dashboard" },
-  { href: "/assistant", label: "Ask FinSight" },
   { href: "/expenses", label: "Expenses" },
   { href: "/revenue", label: "Revenue" },
   { href: "/analytics", label: "Analytics" },
+  { href: "/assistant", label: "Ask FinSight" },
 ];
 
 /** Page frame: redirects to /login when signed out, and shows the sidebar / top navigation. */

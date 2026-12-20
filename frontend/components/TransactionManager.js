@@ -24,6 +24,12 @@ export default function TransactionManager({ type }) {
   const [saving, setSaving] = useState(false);
   const [showUploader, setShowUploader] = useState(false);
 
+  useEffect(() => {
+    if (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("upload") === "1") {
+      setShowUploader(true);
+    }
+  }, []);
+
   const load = useCallback(async () => {
     setLoading(true);
     try {
@@ -97,12 +103,12 @@ export default function TransactionManager({ type }) {
         <button
           type="button"
           onClick={() => setShowUploader((s) => !s)}
-          className={`btn-ghost text-xs flex items-center gap-2 ${showUploader ? "bg-slate-100 border-slate-400 font-semibold text-brand-700" : ""}`}
+          className={showUploader ? "btn-ghost text-xs flex items-center gap-2 border-brand-300 bg-brand-50 text-brand-700 font-semibold" : "btn text-xs flex items-center gap-2"}
         >
-          <svg className="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
           </svg>
-          {showUploader ? "Close Bulk Import" : "Bulk Import (CSV / Excel / PDF)"}
+          {showUploader ? "Close Statement Uploader" : "Upload Bank Statement (CSV / Excel / PDF)"}
         </button>
       </div>
 

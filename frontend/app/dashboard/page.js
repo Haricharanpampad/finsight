@@ -25,6 +25,7 @@ function Dashboard() {
   const [error, setError] = useState("");
   const [question, setQuestion] = useState("");
   const [greeting, setGreeting] = useState("Hello");
+  const [breakdownKind, setBreakdownKind] = useState("expense");
   const user = getUser();
 
   useEffect(() => {
@@ -43,11 +44,19 @@ function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold">{greeting}, {user?.name || "there"} 👋</h1>
-        <p className="text-sm text-slate-500">
-          Here&apos;s how {data.business} is doing — {data.month_label}, day {data.through_day} of {data.days_in_month}.
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold">{greeting}, {user?.name || "there"} 👋</h1>
+          <p className="text-sm text-slate-500">
+            Here&apos;s how {data.business} is doing — {data.month_label}, day {data.through_day} of {data.days_in_month}.
+          </p>
+        </div>
+        <Link href="/expenses?upload=1" className="btn flex items-center gap-2 text-xs">
+          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+          </svg>
+          Upload Bank Statement
+        </Link>
       </div>
 
       <div className="rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-800 p-5 text-white shadow-sm md:p-6">
@@ -67,8 +76,9 @@ function Dashboard() {
         <div className="card text-center">
           <p className="font-medium">No transactions yet</p>
           <p className="mt-1 text-sm text-slate-500">Add your first revenue and expenses and FinSight will start explaining your numbers.</p>
-          <div className="mt-4 flex justify-center gap-3">
-            <Link href="/revenue" className="btn">Add revenue</Link>
+          <div className="mt-4 flex flex-wrap justify-center gap-3">
+            <Link href="/expenses?upload=1" className="btn">Upload Bank Statement</Link>
+            <Link href="/revenue" className="btn-ghost">Add revenue</Link>
             <Link href="/expenses" className="btn-ghost">Add expense</Link>
           </div>
         </div>
@@ -101,9 +111,33 @@ function Dashboard() {
               <RevenueChart trend={data.trend} />
             </div>
             <div className="card lg:col-span-2">
-              <h2 className="mb-1 font-semibold">Where is my money going?</h2>
+              <div className="mb-1 flex items-center justify-between gap-2">
+                <h2 className="font-semibold">
+                  {breakdownKind === "expense" ? "Where is my money going?" : "Where is my revenue coming from?"}
+                </h2>
+                <div className="flex rounded-lg bg-slate-100 p-0.5 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setBreakdownKind("expense")}
+                    className={`rounded-md px-2.5 py-1 font-medium transition ${breakdownKind === "expense" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`}
+                  >
+                    Expenses
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setBreakdownKind("revenue")}
+                    className={`rounded-md px-2.5 py-1 font-medium transition ${breakdownKind === "revenue" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`}
+                  >
+                    Revenue
+                  </button>
+                </div>
+              </div>
               <p className="mb-3 text-sm text-slate-500">{data.month_label} so far</p>
-              <ExpenseChart categories={data.top_expenses} growth={data.expense_growth} />
+              <ExpenseChart
+                categories={breakdownKind === "expense" ? data.top_expenses : (data.revenue_sources || [])}
+                growth={breakdownKind === "expense" ? data.expense_growth : []}
+                kind={breakdownKind}
+              />
             </div>
           </div>
         </>

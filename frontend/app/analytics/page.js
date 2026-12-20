@@ -108,9 +108,17 @@ function Analytics() {
         <p className="text-sm text-slate-500">Each section answers one question about your business.</p>
       </div>
 
-      <div className="card">
-        <h2 className="mb-1 font-semibold">How has my profit changed month by month?</h2>
-        <RevenueChart trend={dash.trend} />
+      <div className="grid gap-6 lg:grid-cols-2">
+        <div className="card">
+          <h2 className="mb-1 font-semibold">How has my profit changed month by month?</h2>
+          <p className="mb-2 text-xs text-slate-500">Switch between Bar &amp; Profit, Trends, and Performance views.</p>
+          <RevenueChart trend={dash.trend} defaultView="bar" />
+        </div>
+        <div className="card">
+          <h2 className="mb-1 font-semibold">Monthly Performance (Profit &amp; Margin %)</h2>
+          <p className="mb-2 text-xs text-slate-500">Net profit bars paired with monthly profit margin percentage.</p>
+          <RevenueChart trend={dash.trend} defaultView="performance" />
+        </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -139,9 +147,15 @@ function Analytics() {
         </div>
         <div className="card">
           <h2 className="mb-1 font-semibold">Where is my money going?</h2>
-          <p className="mb-3 text-sm text-slate-500">{monthLabel(exp.month)}</p>
-          <ExpenseChart categories={exp.categories} growth={exp.growth} />
+          <p className="mb-3 text-sm text-slate-500">{monthLabel(exp.month)} · Bar, Donut &amp; Radar views</p>
+          <ExpenseChart categories={exp.categories} growth={exp.growth} kind="expense" />
         </div>
+      </div>
+
+      <div className="card">
+        <h2 className="mb-1 font-semibold">Where is my revenue coming from?</h2>
+        <p className="mb-3 text-sm text-slate-500">{dash.month_label} · Switch between Bar, Donut, and Radar views</p>
+        <ExpenseChart categories={dash.revenue_sources || []} kind="revenue" defaultView="donut" />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
