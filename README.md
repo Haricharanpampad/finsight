@@ -46,8 +46,9 @@ When you ask a question:
 
 - **💬 Conversational Business Assistant**: Ask financial questions in natural language and receive grounded explanations with follow-up recommendations.
 - **📈 Executive Financial Dashboard**: Real-time month-to-date (MTD) revenue, expenses, net profit, and profit margin trends.
+- **📊 Multi-View Data Visualizations**: Switch interactively between **Bar & Profit**, **Trends (Area)**, **Monthly Performance (Net Profit & Margin %)**, **Donut**, and **Radar** charts across both Expenses and Revenue.
 - **⚖️ True Like-for-Like Comparisons**: On the 14th of the month, "this month" is compared to the first 14 days of last month—eliminating false alarms from early-month fixed costs (e.g., rent).
-- **📂 Universal Statement Ingestion**: Drag-and-drop ingestion of **CSV, Excel (.xlsx, .xls), and PDF bank statements** with auto-column mapping, smart categorization, deduplication preview, and bulk import.
+- **📂 Universal Statement Ingestion**: One-click **Upload Bank Statement** access from the Dashboard, Expenses, or Revenue tabs—supporting **CSV, Excel (.xlsx, .xls), and PDF** with auto-column mapping, smart categorization, preview, and bulk import.
 - **🔮 What-If Financial Simulator**: Model outcomes for price hikes, sales volume shifts, and cost-cutting measures with explicit assumptions stated.
 - **💡 Actionable Profit Advice**: Automated detection of cost spikes, expense leakage, and clear steps to improve margins.
 - **🔒 Multi-Tenant Data Isolation**: Every query, transaction, and calculation is scoped strictly by the authenticated user's `business_id`. Passwords hashed with `bcrypt`, authenticated via JWT.
@@ -298,8 +299,8 @@ finsight/
     │   ├── AppShell.js             # Navigation sidebar & responsive layout
     │   ├── FileUploader.js         # Drag-and-drop statement parser modal
     │   ├── TransactionManager.js   # Ledger table with filters & pagination
-    │   ├── RevenueChart.js         # Revenue vs expense area/bar charts
-    │   ├── ExpenseChart.js         # Category allocation breakdown
+    │   ├── RevenueChart.js         # Multi-view monthly charts (Bar & Profit, Trends, Performance)
+    │   ├── ExpenseChart.js         # Multi-view category charts (Bar, Donut, Radar) for expenses & revenue
     │   └── ChatBox.js              # Streaming conversational assistant UI
     ├── services/                   # Client-side API abstraction (`api.js`)
     └── lib/                        # Formatting utilities (INR ₹ formatting, dates)
@@ -317,18 +318,22 @@ finsight/
   ```
 
 ### 2. Backend (Render / Railway / Fly.io)
+- **Root Directory**: `backend`
+- **Build Command**: `pip install -r requirements.txt` *(includes `psycopg2-binary` for PostgreSQL)*
 - **Start Command**:
   ```bash
   uvicorn main:app --host 0.0.0.0 --port $PORT
   ```
-- Set production environment variables: `DATABASE_URL`, `JWT_SECRET` (generate a 64-char string), `FRONTEND_ORIGINS` (your frontend domain), and optional `GEMINI_API_KEY`.
+- **Environment Variables**: `DATABASE_URL`, `JWT_SECRET` (generate a 64-char string), `FRONTEND_ORIGINS` (your live Vercel URL, no trailing slash), `BUSINESS_TIMEZONE=Asia/Kolkata`, `PYTHON_VERSION=3.12.10` (recommended on Render), and optional `GEMINI_API_KEY`.
+- *(Optional)* Run `python seed.py` in your host shell to populate the demo account in production.
 
 ### 3. Frontend (Vercel)
-- Deploy the `frontend/` directory to **Vercel**.
+- Import the repository on **Vercel** and set **Root Directory** to `frontend`.
 - Configure environment variable:
   ```text
   NEXT_PUBLIC_API_URL=https://your-backend-domain.com
   ```
+- After Vercel deploys, copy your live frontend URL into `FRONTEND_ORIGINS` on your backend host and redeploy so CORS allows browser requests.
 
 ---
 
